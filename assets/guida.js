@@ -23,7 +23,8 @@
       'Ti aiuta a capire se ti conviene riceverlo in busta paga oppure in welfare.',
       'Scrivi nella casella l’importo lordo del tuo premio. Puoi scrivere il premio intero, o solo la parte che ti arriva.',
       'Per il conto completo, però, scrivi il premio intero.',
-      'Poi dimmi se hai figli a carico oppure no: serve per controllare il limite dei fringe benefit.']},
+      'Subito sotto, scegli la tua situazione: senza figli a carico, con figli a carico, oppure meno di 31 anni e senza figli.',
+      'Serve per controllare il limite dei fringe benefit.']},
     {titolo:'Calcolatore: leggi il risultato',dove:'#verdict',frasi:[
       'Il risultato compare qui, e si aggiorna mentre scrivi.',
       'Vedi subito quale scelta ti lascia di più, e di quanto.',
@@ -33,6 +34,11 @@
       'Ogni azienda ha le sue regole.',
       'Se la tua è diversa, tocca Modifica i parametri: puoi cambiare la soglia, la percentuale extra del welfare e le aliquote.',
       'I valori giusti li trovi nel tuo accordo aziendale. E ricorda che il calcolo è indicativo.']},
+    {titolo:'Busta paga 2027',dove:'#bustapaga',frasi:[
+      'E adesso una buona notizia: nel 2027 su alcune voci della busta paga puoi pagare meno tasse.',
+      'La prima riguarda gli aumenti del contratto: l’imposta è al 5%, se il tuo reddito da lavoro del 2026 non supera i 33.000,00 €.',
+      'La seconda riguarda notti, festivi e turni: l’imposta è al 15%, fino a 1.500,00 € l’anno, se il reddito dell’anno prima non supera i 40.000,00 €.',
+      'Di solito ci pensa l’azienda. Ma un’occhiata alla busta paga, da collega, te la consiglio sempre.']},
     {titolo:'Fondo Cometa',dove:'#cometa',frasi:[
       'Un pensiero anche al futuro: qui si parla di Cometa, il fondo pensione complementare dei metalmeccanici.',
       'Tocca il pulsante, e un video ti spiega come funziona.']},
@@ -92,9 +98,10 @@
   var rigaVoce=crea('label','guida-voce','Voce'), menuVoci=crea('select');
   rigaVoce.appendChild(menuVoci);
   menuVoci.addEventListener('change',function(){scelta=menuVoci.value;if(finita())vai(0);else leggi()});
-  // Nella tappa sul limite fringe benefit: cambia la scelta sui figli senza lasciare la guida
-  var figliB=bottone('','guida-figli',function(){
-    document.querySelector('.seg button[data-fig="'+(TAPPE[tappa].figli?0:1)+'"]').click();
+  // Nella tappa sul limite fringe benefit: cambia la situazione senza lasciare la guida
+  var figliB=crea('div','guida-situazioni'), sceltePagina=document.querySelectorAll('.seg button');
+  var scelteGuida=Array.prototype.map.call(sceltePagina,function(b){
+    var g=bottone(b.textContent,'guida-figli',function(){b.click()});figliB.appendChild(g);return g;
   });
   [testa,testo,avviso,figliB,comandi,rigaVoce].forEach(function(e){box.appendChild(e)});
   document.body.appendChild(box);
@@ -191,8 +198,8 @@
     testo.textContent=conVoce?t.frasi[Math.min(frase,t.frasi.length-1)]:t.frasi.join(' ');
     if(conVoce&&t.pausa&&frase>=t.frasi.length)testo.textContent='Prenditi un attimo per controllare i numeri. Tra poco andiamo avanti.';
     indietro.disabled=tappa===0;
-    figliB.hidden=t.figli===undefined;
-    figliB.textContent=t.figli?'Senza figli a carico':'Con figli a carico';
+    figliB.hidden=t.situazione===undefined;
+    scelteGuida.forEach(function(g,i){g.hidden=+sceltePagina[i].dataset.fig===t.situazione});
     pausa.hidden=!conVoce;
     rigaVoce.hidden=!conVoce||menuVoci.options.length<2;
     pausa.textContent=parla?'Pausa':finita()?'Riascolta':'Riprendi';
@@ -236,9 +243,9 @@
   // I figli a carico cambiano solo l'ultima tappa: se e' in corso riparte e dice la differenza
   function figliCambiati(){
     if(!aperta||TAPPE===GUIDA)return;
-    var ultima=TAPPE.length-1, prima=TAPPE[ultima].figli, ora=window.infobandiCalcolo().figli;
+    var ultima=TAPPE.length-1, prima=TAPPE[ultima].situazione, ora=window.infobandiCalcolo().fig;
     if(prima===undefined||prima===ora)return;
-    TAPPE=window.infobandiSpiegaPremio(tappa===ultima);
+    TAPPE=window.infobandiSpiegaPremio(tappa===ultima?prima:undefined);
     if(tappa===ultima)vai(ultima);
   }
   function numeriCambiati(){if(aperta&&TAPPE!==GUIDA)chiudi(true)}

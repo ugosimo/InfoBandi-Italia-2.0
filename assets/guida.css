@@ -64,3 +64,7 @@
 .guida-aperta .verdict.vuoto{display:block}
 /* senza importo si nascondono anche le barre e le due tabelle a zero */
 .verdict.vuoto~.panel{display:none}
+
+.guida-situazioni{display:flex;flex-wrap:wrap;gap:8px}
+.guida-situazioni[hidden],.guida-situazioni [hidden]{display:none}
+.guida-situazioni .guida-figli{flex:1 1 140px;width:auto}

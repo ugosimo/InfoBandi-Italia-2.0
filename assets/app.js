@@ -8,7 +8,8 @@
   }
   var $=function(id){return document.getElementById(id)};
   var eur=new Intl.NumberFormat('it-IT',{style:'currency',currency:'EUR'});
-  var fig=0;
+  var fig=0; // 0 senza figli a carico, 1 con figli a carico, 2 meno di 31 anni senza figli
+  var LIMITI=[1000,2000,2000], SITUAZIONI=['senza figli a carico','con figli a carico','meno di 31 anni, senza figli a carico'];
   function num(id,def){var v=parseFloat(String($(id).value).replace(',','.'));return isFinite(v)&&v>=0?v:def}
   function rows(r){return r.map(function(x){return '<tr class="'+(x[2]||'')+'"><td>'+x[0]+'</td><td class="'+(x[3]||'')+'">'+x[1]+'</td></tr>'}).join('')}
 
@@ -41,12 +42,15 @@
       ['Extra aziendale ('+(bonusPct*100).toLocaleString('it-IT',{maximumFractionDigits:2})+'% sull’eccedenza)','+ '+eur.format(bonus)],
       ['Totale welfare',eur.format(wel),'tot']]);
 
-    var limit=fig?2000:1000, f=$('fringe');
+    $('tetto').innerHTML=L>5000?'<div class="note warn"><strong>Il tuo premio supera 5.000 € lordi.</strong> Le agevolazioni hanno un limite di 5.000 € l’anno, sia in busta paga sia in welfare: sulla parte che lo supera puoi pagare più tasse. Questo calcolo non ne tiene conto, quindi chiedi conferma all’ufficio paghe.</div>':'';
+
+    var limit=LIMITI[fig], f=$('fringe');
     if(L>0){
       if(wel>limit){f.innerHTML='<div class="note warn"><div class="exc-label">Eccedenza oltre il limite fringe benefit</div><div class="exc-big">'+eur.format(wel-limit)+'</div>Controllo fringe benefit: il totale welfare ('+eur.format(wel)+') supera il limite di '+eur.format(limit)+'. Questa parte resta comunque nel tuo welfare, ma non puoi più spenderla come fringe benefit.</div>'}
-      else{f.innerHTML='<div class="note">Controllo fringe benefit: sei entro il limite di '+eur.format(limit)+' ('+(fig?'con':'senza')+' figli a carico).</div>'}
+      else{f.innerHTML='<div class="note">Controllo fringe benefit: sei entro il limite di '+eur.format(limit)+' ('+SITUAZIONI[fig]+').</div>'}
+      if(fig===2)f.innerHTML+='<div class="note">Il limite di 2.000 € per chi non ha ancora compiuto 31 anni vale per il 2027. La legge non precisa a quale data si conta l’età: se li compi durante l’anno, chiedi conferma all’ufficio paghe.</div>';
     } else f.innerHTML='';
-    return {L:L,cash:cash,wel:wel,diff:diff,inps:inps,inpsPct:inpsPct,imponibile:imponibile,imposta:imposta,impPct:impPct,soglia:soglia,ecc:ecc,bonus:bonus,bonusPct:bonusPct,limite:limit,altroLimite:fig?1000:2000,figli:!!fig};
+    return {L:L,cash:cash,wel:wel,diff:diff,inps:inps,inpsPct:inpsPct,imponibile:imponibile,imposta:imposta,impPct:impPct,soglia:soglia,ecc:ecc,bonus:bonus,bonusPct:bonusPct,limite:limit,limiti:LIMITI,situazioni:SITUAZIONI,fig:fig,figli:fig===1};
   }
 
   ['premio','p-soglia','p-bonus','p-inps','p-imp'].forEach(function(id){$(id).addEventListener('input',calc)});
