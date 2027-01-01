@@ -43,6 +43,7 @@
       <a class="tile" href="#cometa"><span class="ico" aria-hidden="true">🏦</span><b>Info Fondo Cometa</b><small>La pensione integrativa dei metalmeccanici</small></a>
       <a class="tile" href="#comparatore"><span class="ico" aria-hidden="true">⚖️</span><b>Comparatore fondi</b><small>Confronta costi e rendimenti</small></a>
       <a class="tile" href="#contratto"><span class="ico" aria-hidden="true">📄</span><b>Contratto CCNL</b><small>Testo, tabelle e calcolatori</small></a>
+      <a class="tile wide" href="#bustapaga"><span class="ico" aria-hidden="true">💶</span><b>Busta paga 2027</b><small>Meno tasse su aumenti, notti, festivi e turni</small></a>
     </nav>
   </div>
 </header>
@@ -65,11 +66,13 @@
       <label for="premio">Premio lordo</label>
       <div class="field"><input id="premio" type="number" aria-describedby="premio-nota" inputmode="decimal" min="0" step="any" placeholder="Inserisci importo"><span>€</span></div>
       <p class="premio-nota" id="premio-nota">Puoi scrivere il premio intero o solo la parte che ti arriva. Per il conto completo, scrivi il premio intero.</p>
-      <div class="rule"><strong>Il 15% di extra si calcola solo sulla parte oltre i <span id="soglia-txt">1.000 €</span>.</strong><br><span id="rule-calc"></span></div>
-      <div class="seg" role="group" aria-label="Situazione familiare">
+      <p class="seg-titolo" id="seg-titolo">La tua situazione</p>
+      <div class="seg" role="group" aria-labelledby="seg-titolo">
         <button type="button" data-fig="0" aria-pressed="true">Senza figli a carico</button>
         <button type="button" data-fig="1" aria-pressed="false">Con figli a carico</button>
+        <button type="button" data-fig="2" aria-pressed="false">Meno di 31 anni, senza figli</button>
       </div>
+      <div class="rule"><strong>Il 15% di extra si calcola solo sulla parte oltre i <span id="soglia-txt">1.000 €</span>.</strong><br><span id="rule-calc"></span></div>
       <button type="button" class="premio-spiega" id="premio-spiega"><svg class="cassa" viewBox="0 0 48 40" width="34" height="28" aria-hidden="true"><path class="cassa-corpo" d="M4 14h8L23 5v30L12 26H4z"/><path class="onda onda1" d="M28 14a9 9 0 0 1 0 12"/><path class="onda onda2" d="M33 9.5a15.5 15.5 0 0 1 0 21"/><path class="onda onda3" d="M38 5a22 22 0 0 1 0 30"/></svg>Spiegazione premio lordo</button>
     </div>
 
@@ -82,6 +85,7 @@
       </div>
     </div>
 
+    <div id="tetto"></div>
     <div id="fringe"></div>
 
     <div class="panel"><table id="t-cash"></table></div>
@@ -90,7 +94,8 @@
     <div class="note calc-info">
       <p><strong>Cash:</strong> dal premio lordo si tolgono i contributi INPS e l’imposta sostitutiva. Nel 2026 e nel 2027 l’imposta è all’1% e sostituisce IRPEF e addizionali, per premi fino a 5.000 € l’anno. Vale se il reddito da lavoro dell’anno precedente non supera 80.000 € e se il premio è previsto da un accordo aziendale o territoriale.</p>
       <p><strong>Contributi:</strong> non sono una tassa persa, ma finiscono nella tua pensione. Il calcolo usa il 9,49%, l’aliquota a carico del lavoratore nelle aziende industriali con più di 15 dipendenti; nelle aziende più piccole è 9,19% e puoi cambiarla in «Modifica i parametri».</p>
-      <p><strong>Welfare:</strong> non paghi né tasse né contributi, ma quella somma non viene versata per la tua pensione.</p>
+      <p><strong>Welfare:</strong> non paghi né tasse né contributi, ma quella somma non viene versata per la tua pensione. Se il piano della tua azienda lo prevede, chi ha figli può usarlo anche per la baby-sitter: lo chiarisce la legge di bilancio 2027.</p>
+      <p><strong>Premi oltre 5.000 €:</strong> il limite vale per il premio nel suo insieme, sia in busta paga sia convertito in welfare. La parte che lo supera può essere tassata in modo ordinario.</p>
     </div>
 
     <details>
@@ -104,6 +109,17 @@
     </details>
 
     </div>
+  </section>
+
+  <section id="bustapaga">
+    <h2><span class="ico" aria-hidden="true">💶</span>Busta paga 2027: meno tasse</h2>
+    <p class="intro">Due agevolazioni per chi lavora nel settore privato. Al posto di IRPEF e addizionali paghi un’imposta più bassa; i contributi restano dovuti.</p>
+    <div class="panel" id="bp-aumenti"><h3>Aumenti del contratto: imposta al 5%</h3>
+    <ul><li>Vale per gli aumenti pagati nel 2027, con decorrenza 2025, 2026 o 2027.</li><li>Il rinnovo del contratto deve essere firmato tra il 1° gennaio 2024 e il 31 dicembre 2027.</li><li>Il tuo reddito da lavoro del 2026 non deve superare 33.000 €.</li></ul></div>
+    <div class="panel" id="bp-turni"><h3>Notti, festivi e turni: imposta al 15%</h3>
+    <ul><li>Vale nel 2026 e nel 2027 per maggiorazioni e indennità di lavoro notturno, festivo, nei giorni di riposo e a turni previste dal contratto nazionale.</li><li>Il limite è di 1.500 € l’anno. Il premio di risultato agevolato non si conta.</li><li>Il reddito da lavoro dell’anno precedente non deve superare 40.000 €.</li><li>Per turismo e ristorazione valgono regole diverse.</li></ul></div>
+    <div class="note"><p>Di solito le applica l’azienda. Se hai cambiato lavoro, può chiederti di dichiarare per iscritto il reddito dell’anno prima. Puoi anche rinunciare, sempre per iscritto.</p>
+    <p class="src">Fonte: <a href="https://www.gazzettaufficiale.it/eli/id/2026/12/30/26G00262/sg" target="_blank" rel="noopener">legge 30 dicembre 2026, n. 242</a>, articolo 1, commi 25 e 26.</p></div>
   </section>
 
   <section id="cometa">
@@ -141,7 +157,7 @@
     </div>
   </section>
 
-  <p class="foot">Pagina aggiornata a ottobre 2026. Calcolo indicativo, non è consulenza fiscale. Verifica sempre le condizioni del tuo contratto aziendale.</p>
+  <p class="foot">Pagina aggiornata a gennaio 2027. Calcolo indicativo, non è consulenza fiscale. Verifica sempre le condizioni del tuo contratto aziendale.</p>
   <aside class="disclaimer" aria-labelledby="disc-t">
     <h2 id="disc-t">⚠️ Disclaimer</h2>
     <h3>Natura dell’Applicazione e Scopo Informativo</h3>
