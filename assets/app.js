@@ -21,7 +21,8 @@
     $('rule-calc').textContent=ecc>0?'Eccedenza '+eur.format(ecc)+' × '+(bonusPct*100).toLocaleString('it-IT',{maximumFractionDigits:2})+'% = '+eur.format(bonus)+' di extra.':'Sotto la soglia non c’è nessun extra: aggiungi l’eccedenza per vederlo.';
 
     var v=$('verdict');
-    if(L<=0){v.className='verdict even vuoto';v.innerHTML='<p>Qui comparirà il tuo risultato.</p>'}
+    // senza importo il riquadro del risultato e le tabelle non si vedono (classe "vuoto")
+    if(L<=0){v.className='verdict vuoto';v.innerHTML=''}
     else if(diff>0.005){v.className='verdict';v.innerHTML='<p>Scegliendo il welfare ricevi in più</p><div class="big">'+eur.format(diff)+'</div><p>'+eur.format(wel)+' di welfare contro '+eur.format(cash)+' netti in busta paga.</p>'}
     else if(diff<-0.005){v.className='verdict cash';v.innerHTML='<p>Con questi parametri conviene il cash, che ti lascia in più</p><div class="big">'+eur.format(-diff)+'</div><p>'+eur.format(cash)+' netti contro '+eur.format(wel)+' di welfare.</p>'}
     else{v.className='verdict even';v.innerHTML='<p>Cash e welfare si equivalgono.</p>'}

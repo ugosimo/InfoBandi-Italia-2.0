@@ -59,9 +59,8 @@
 /* Chi ha chiesto al telefono di ridurre le animazioni vede tutto fermo */
 @media (prefers-reduced-motion:reduce){.cassa-corpo,.onda,.tile.main .badge,#bandi .tag,#tg-link,#premio-spiega{animation:none}}
 
-/* Senza importo il riquadro del risultato non si vede; compare solo mentre la guida lo spiega */
+/* Senza importo il riquadro del risultato non si vede */
 .verdict.vuoto{display:none}
-.guida-aperta .verdict.vuoto{display:block}
 /* senza importo si nascondono anche le barre e le due tabelle a zero */
 .verdict.vuoto~.panel{display:none}
 

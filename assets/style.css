@@ -41,7 +41,6 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line
 .tile .ico{font-size:1.6rem;line-height:1}
 .tile b{font-size:1rem;line-height:1.15}
 .tile small{color:#b8cbe2;font-size:.8rem;line-height:1.25}
-.tile.wide{grid-column:1/-1;min-height:0}
 .tile.main{grid-column:1/-1;flex-direction:row;align-items:center;gap:14px;min-height:0;padding:16px 18px;background:var(--news);color:var(--news-ink);border-color:var(--news);animation:pulse 2.4s ease-in-out infinite}
 .tile.main:hover{background:#ff9a3d}
 .tile.main .ico{font-size:2.2rem}
@@ -93,13 +92,6 @@ h2 .ico{font-size:1.3rem}
 .ticker-move span{padding:0 28px}
 .ticker:hover .ticker-move{animation-play-state:paused}
 @keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-
-/* Busta paga */
-#bustapaga h3{font-size:1.1rem;line-height:1.25;margin:0 0 8px}
-#bustapaga ul{margin:0;padding-left:20px;display:grid;gap:6px}
-#bustapaga .note p{margin:0}
-#bustapaga .note .src{margin-top:8px;font-size:.85rem}
-#bustapaga .note a{color:inherit;font-weight:700}
 
 /* Calcolatore */
 .calc>.panel:first-child{border-radius:22px;padding:22px}

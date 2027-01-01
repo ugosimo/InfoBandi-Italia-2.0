@@ -7,9 +7,10 @@ window.infobandiSpiegaPremio=function(prima){ // prima: la situazione scelta in 
   function p(n){return (n*100).toLocaleString('it-IT',{maximumFractionDigits:2})+'%'}
   var PANNELLO='#calcolatore .calc > .panel';
 
-  if(c.L<=0)return [{titolo:'Inserisci il premio',dove:PANNELLO,frasi:[
+  if(c.L<=0)return [{titolo:'Inserisci premio e situazione',dove:PANNELLO,frasi:[
     'Ci siamo quasi! Prima scrivi nella casella l’importo lordo del tuo premio.',
-    'Poi tocca di nuovo Spiegazione premio lordo, e guardiamo insieme tutti i numeri.']}];
+    'Poi, subito sotto, scegli la tua situazione: senza figli a carico, con figli a carico, oppure meno di 31 anni e senza figli a carico.',
+    'Fatto? Tocca di nuovo Spiegazione premio lordo, e guardiamo insieme i numeri.']}];
 
   var tappe=[];
 

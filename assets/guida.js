@@ -6,54 +6,27 @@
 
   var TAPPE=[
     {titolo:'Benvenuto',dove:'.brand',frasi:[
-      'Ciao! Che bello averti qui, su InfoBandi Italia.',
-      'È una guida gratuita per lavoratori e famiglie, fatta da chi lavora come te.',
-      'Dammi un paio di minuti, e ti faccio fare un giro.',
-      'Se vado troppo veloce, nessun problema: puoi fermarmi, tornare indietro o andare avanti con i pulsanti in basso.']},
+      'Ciao! Che bello averti qui, su InfoBandi Italia: la guida gratuita fatta da chi lavora come te.',
+      'Dammi un minuto, e ti faccio fare un giro.']},
     {titolo:'Il menu',dove:'.tiles',frasi:[
-      'Partiamo dal menu.',
-      'Ogni riquadro ti porta a una sezione: basta toccarlo.',
-      'E se ti perdi, niente paura: con la freccia rotonda in basso a destra torni sempre qui in alto.']},
+      'Questo è il menu: tocca un riquadro, e vai alla sezione che ti interessa.']},
     {titolo:'Bonus e bandi',dove:'#bandi',frasi:[
-      'Qui trovi il nostro canale Telegram, con i bonus e i bandi aperti nei comuni.',
-      'Per ogni bando ci sono la scadenza e la fonte, così vai sul sicuro.',
-      'Ti va di unirti a noi? Tocca il pulsante arancione. Ti serve solo Telegram.']},
-    {titolo:'Calcolatore: inserisci il premio',dove:'#calcolatore .calc > .panel',frasi:[
-      'Hai un premio di produzione? Allora questo calcolatore fa per te.',
-      'Ti aiuta a capire se ti conviene riceverlo in busta paga oppure in welfare.',
-      'Scrivi nella casella l’importo lordo del tuo premio. Puoi scrivere il premio intero, o solo la parte che ti arriva.',
-      'Per il conto completo, però, scrivi il premio intero.',
-      'Subito sotto, scegli la tua situazione: senza figli a carico, con figli a carico, oppure meno di 31 anni e senza figli.',
-      'Serve per controllare il limite dei fringe benefit.']},
-    {titolo:'Calcolatore: leggi il risultato',dove:'#verdict',frasi:[
-      'Il risultato compare qui, e si aggiorna mentre scrivi.',
-      'Vedi subito quale scelta ti lascia di più, e di quanto.',
-      'Appena scrivi l’importo, qui sotto trovi anche il confronto e tutti i conti, passo per passo.',
-      'E se i numeri non sono il tuo forte, tocca Spiegazione premio lordo: te li leggo e te li spiego io.']},
-    {titolo:'Calcolatore: i parametri',dove:'#calcolatore details',frasi:[
-      'Ogni azienda ha le sue regole.',
-      'Se la tua è diversa, tocca Modifica i parametri: puoi cambiare la soglia, la percentuale extra del welfare e le aliquote.',
-      'I valori giusti li trovi nel tuo accordo aziendale. E ricorda che il calcolo è indicativo.']},
-    {titolo:'Busta paga 2027',dove:'#bustapaga',frasi:[
-      'E adesso una buona notizia: nel 2027 su alcune voci della busta paga puoi pagare meno tasse.',
-      'La prima riguarda gli aumenti del contratto: l’imposta è al 5%, se il tuo reddito da lavoro del 2026 non supera i 33.000,00 €.',
-      'La seconda riguarda notti, festivi e turni: l’imposta è al 15%, fino a 1.500,00 € l’anno, se il reddito dell’anno prima non supera i 40.000,00 €.',
-      'Di solito ci pensa l’azienda. Ma un’occhiata alla busta paga, da collega, te la consiglio sempre.']},
+      'Qui trovi il nostro canale Telegram, con i bonus e i bandi dei comuni: per ognuno, scadenza e fonte.']},
+    {titolo:'Calcolatore del premio',dove:'#calcolatore .calc > .panel',frasi:[
+      'Hai un premio di produzione? Qui vedi se ti conviene in busta paga oppure in welfare.',
+      'Scrivi l’importo lordo, meglio se intero, e scegli la tua situazione: senza figli a carico, con figli a carico, oppure meno di 31 anni.',
+      'Poi, se ti fa piacere, tocca Spiegazione premio lordo: guardiamo insieme i numeri.']},
     {titolo:'Fondo Cometa',dove:'#cometa',frasi:[
-      'Un pensiero anche al futuro: qui si parla di Cometa, il fondo pensione complementare dei metalmeccanici.',
-      'Tocca il pulsante, e un video ti spiega come funziona.']},
+      'Un pensiero al futuro: un video ti spiega Cometa, il fondo pensione dei metalmeccanici.']},
     {titolo:'Comparatore fondi',dove:'#comparatore',frasi:[
-      'Vuoi vederci più chiaro? Da qui puoi confrontare costi e rendimenti dei fondi pensione.',
-      'Per correttezza, ti dico anche questo: il comparatore è di un’azienda privata. È gratuito, ma l’azienda può ricevere una commissione se apri un fondo dal suo sito.']},
+      'Qui confronti costi e rendimenti dei fondi pensione.',
+      'È un servizio gratuito di un’azienda privata, che può ricevere una commissione se apri un fondo dal suo sito.']},
     {titolo:'Contratto metalmeccanico',dove:'#contratto',frasi:[
-      'Se vuoi conoscere meglio i tuoi diritti, qui trovi il contratto nazionale metalmeccanico, in PDF.',
-      'Il sito collegato non è ufficiale: se hai un dubbio, vale il testo firmato dalle parti.']},
+      'E qui c’è il contratto nazionale metalmeccanico, in PDF. Il sito non è ufficiale: se hai un dubbio, vale il testo firmato dalle parti.']},
     {titolo:'Sostieni il progetto',dove:'#sostieni .support',frasi:[
-      'InfoBandi Italia è gratuito, e senza pubblicità.',
-      'Se ti è stato utile e ti va, qui puoi offrire un caffè a chi lo porta avanti. È una donazione libera, e in ogni caso: grazie!']},
+      'Se InfoBandi ti è stato utile e ti va, qui puoi offrire un caffè a chi lo porta avanti. Grazie!']},
     {titolo:'Fine della guida',dove:'.tiles',frasi:[
-      'Ed eccoci alla fine! Ora tocca a te: scegli un riquadro e comincia.',
-      'Se ti serve ancora una mano, sono sempre qui: tocca e ascolta la guida. A presto!']}
+      'Tutto qui! Ora tocca a te: scegli un riquadro e comincia. A presto!']}
   ];
 
   var GUIDA=TAPPE; // TAPPE diventa la spiegazione del premio quando si preme il suo pulsante
