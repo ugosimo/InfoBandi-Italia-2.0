@@ -29,6 +29,12 @@
       'Tutto qui! Ora tocca a te: scegli un riquadro e comincia. A presto!']}
   ];
 
+  /* Sistema misto: la guida usa le registrazioni in assets/voce (una per frase: 1-1.m4a e' tappa 1, frase 1),
+     la spiegazione del premio usa la voce del browser perche' i numeri cambiano.
+     Se si modifica una frase qui sopra va rifatta anche la sua registrazione.
+     Con false, o se un file non parte, la guida usa la voce del browser. */
+  var REGISTRAZIONI=true;
+
   var GUIDA=TAPPE; // TAPPE diventa la spiegazione del premio quando si preme il suo pulsante
   var premioB=document.getElementById('premio-spiega'), origine=null;
 
@@ -45,6 +51,9 @@
   var tappa=0, frase=0, aperta=false, parla=false, giro=0, attuale=null, timer=0, evidenziato=null;
 
   var scelta='', scartate=[];
+  var lettore=null, audioGuasto=false; // un solo lettore: l'iPhone lo sblocca al primo tocco
+  function usaAudio(){return REGISTRAZIONI&&!audioGuasto&&TAPPE===GUIDA&&!!window.Audio}
+  function puoLeggere(){return usaAudio()||conVoce}
 
   function crea(tag,classe,testo){
     var e=document.createElement(tag);
@@ -121,16 +130,30 @@
   function soloTesto(){
     ferma();conVoce=false;
     avviso.textContent='Su questo dispositivo non c’è una voce italiana disponibile: puoi seguire la guida leggendo, con Avanti e Indietro.';
-    avviso.hidden=false;frase=0;aggiorna();
+    frase=0;aggiorna();
   }
 
   // Annulla la lettura in corso; "giro" fa ignorare gli eventi in ritardo della frase annullata
   function ferma(){
     giro++;parla=false;clearTimeout(timer);attuale=null;
     if(synth)synth.cancel();
+    if(lettore){lettore.onended=lettore.onerror=null;lettore.pause()}
+  }
+
+  function leggiAudio(){
+    ferma();parla=true;aggiorna();
+    var mio=giro;
+    function guasto(){if(mio===giro){audioGuasto=true;elencaVoci();leggi()}}
+    if(!lettore)lettore=new Audio();
+    lettore.src='assets/voce/'+(tappa+1)+'-'+(frase+1)+'.m4a';
+    lettore.onended=function(){if(mio===giro)prossima()};
+    lettore.onerror=guasto;
+    var avvio=lettore.play();
+    if(avvio&&avvio.catch)avvio.catch(guasto);
   }
 
   function leggi(){
+    if(usaAudio()){leggiAudio();return}
     if(!conVoce){aggiorna();return}
     if(frase>=TAPPE[tappa].frasi.length&&tappa<TAPPE.length-1){vai(tappa+1);return} // ripresa durante la pausa
     ferma();parla=true;aggiorna();
@@ -165,16 +188,16 @@
   }
 
   function aggiorna(){
-    var t=TAPPE[tappa];
+    var t=TAPPE[tappa], voce=puoLeggere();
     titolo.textContent=t.titolo;
     conta.textContent=(tappa+1)+' di '+TAPPE.length;
-    testo.textContent=conVoce?t.frasi[Math.min(frase,t.frasi.length-1)]:t.frasi.join(' ');
-    if(conVoce&&t.pausa&&frase>=t.frasi.length)testo.textContent='Prenditi un attimo per controllare i numeri. Tra poco andiamo avanti.';
+    testo.textContent=voce?t.frasi[Math.min(frase,t.frasi.length-1)]:t.frasi.join(' ');
+    if(voce&&t.pausa&&frase>=t.frasi.length)testo.textContent='Prenditi un attimo per controllare i numeri. Tra poco andiamo avanti.';
     indietro.disabled=tappa===0;
     figliB.hidden=t.situazione===undefined;
     scelteGuida.forEach(function(g,i){g.hidden=+sceltePagina[i].dataset.fig===t.situazione});
-    pausa.hidden=!conVoce;
-    rigaVoce.hidden=!conVoce||menuVoci.options.length<2;
+    pausa.hidden=!voce;avviso.hidden=voce;
+    rigaVoce.hidden=usaAudio()||!conVoce||menuVoci.options.length<2;
     pausa.textContent=parla?'Pausa':finita()?'Riascolta':'Riprendi';
     avanti.textContent=tappa===TAPPE.length-1?'Fine':'Avanti';
   }
@@ -197,7 +220,7 @@
   function apri(tappe,pulsante){
     ferma();TAPPE=tappe;origine=pulsante;elencaVoci();
     aperta=true;box.hidden=false;document.body.classList.add('guida-aperta');
-    vai(0);(conVoce?pausa:avanti).focus({preventScroll:true});
+    vai(0);(puoLeggere()?pausa:avanti).focus({preventScroll:true});
   }
   function chiudi(senzaFuoco){
     aperta=false;ferma();evidenzia(null);
@@ -209,7 +232,7 @@
     synth.getVoices(); // alcuni browser caricano le voci solo dopo la prima richiesta
     synth.onvoiceschanged=function(){elencaVoci();if(aperta)aggiorna()};
   }
-  else{avviso.textContent='Questo browser non può leggere ad alta voce: puoi seguire la guida leggendo.';avviso.hidden=false}
+  else{avviso.textContent='Questo browser non può leggere ad alta voce: puoi seguire la guida leggendo.'}
   avvia.addEventListener('click',function(){apri(GUIDA,avvia)});
   premioB.addEventListener('click',function(){apri(window.infobandiSpiegaPremio(),premioB)});
   // Se i numeri cambiano durante la spiegazione, quella in corso non vale piu'
