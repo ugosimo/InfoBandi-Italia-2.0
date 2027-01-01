@@ -15,7 +15,10 @@ window.infobandiSpiegaPremio=function(prima){ // prima: la situazione scelta in 
 
   tappe.push({titolo:'Il tuo premio lordo',dove:PANNELLO,frasi:[
     'Bene, vediamo insieme il tuo premio: '+e(c.L)+' lordi.',
-    'La situazione che hai scelto è: '+c.situazioni[c.fig]+'. Se non è quella giusta, puoi cambiarla sotto l’importo.',
+    'La situazione che hai scelto è: '+c.situazioni[c.fig]+'.',
+    ['Se invece hai figli a carico, oppure hai meno di 31 anni, scegli il pulsante giusto sotto l’importo: il limite dei fringe benefit cambia.',
+     'Se invece non hai figli a carico, scegli il pulsante giusto sotto l’importo. Ce n’è uno anche per chi ha meno di 31 anni.',
+     'Se invece hai figli a carico, oppure hai già compiuto 31 anni, scegli il pulsante giusto sotto l’importo.'][c.fig],
     'Lordo vuol dire prima di togliere contributi e tasse. Niente paura, te lo spiego passo passo.',
     'Puoi riceverlo in due modi: in busta paga, cioè cash, oppure in welfare. Diamo un’occhiata a tutti e due.']});
 
@@ -67,7 +70,11 @@ window.infobandiSpiegaPremio=function(prima){ // prima: la situazione scelta in 
     'Ti do un’idea: se il piano welfare della tua azienda lo prevede, puoi usarla per '+(c.figli?'l’abbonamento ai mezzi pubblici, tuo e dei tuoi figli.':'il tuo abbonamento ai mezzi pubblici.'),
     c.figli?'Oppure per le spese scolastiche dei figli, per la baby-sitter, o per i buoni della mensa interna.':'Oppure per i buoni della mensa interna.',
     'E fai un giro sulla piattaforma welfare della tua azienda: magari trovi qualcosa che fa proprio al caso tuo.');
-  if(!cambiata)fringe.push('E se la tua situazione è diversa? Tocca uno dei pulsanti arancioni, e ti dico subito cosa cambia.');
+  if(!cambiata)fringe.push([
+    'E se invece hai figli a carico, oppure hai meno di 31 anni? Nel 2027, in tutti e due i casi, il limite sale a 2.000,00 €.',
+    'E se invece non hai figli a carico? Il limite è di 1.000,00 €. Ma se hai meno di 31 anni, nel 2027 resta di 2.000,00 €.',
+    'E se invece hai già compiuto 31 anni e non hai figli a carico? Il limite scende a 1.000,00 €. Con figli a carico, resta di 2.000,00 €.'][c.fig],
+    'Tocca il pulsante arancione giusto per te, e ti dico subito cosa cambia.');
   fringe.push(
     'Un ultimo consiglio da collega: questo calcolo è indicativo, quindi verifica sempre le condizioni del tuo accordo aziendale.',
     'Vuoi provare un altro importo? Scrivilo, tocca di nuovo Spiegazione premio lordo, e lo guardiamo insieme.');
