@@ -34,6 +34,7 @@
      Se si modifica una frase qui sopra va rifatta anche la sua registrazione.
      Con false, o se un file non parte, la guida usa la voce del browser. */
   var REGISTRAZIONI=true;
+  var VELOCITA=0.92; // 1 = velocita' originale delle registrazioni; il tono non cambia
 
   var GUIDA=TAPPE; // TAPPE diventa la spiegazione del premio quando si preme il suo pulsante
   var premioB=document.getElementById('premio-spiega'), origine=null;
@@ -144,7 +145,7 @@
     ferma();parla=true;aggiorna();
     var mio=giro;
     function guasto(){if(mio===giro){audioGuasto=true;elencaVoci();leggi()}}
-    if(!lettore)lettore=new Audio();
+    if(!lettore){lettore=new Audio();lettore.defaultPlaybackRate=VELOCITA}
     lettore.src='assets/voce/'+(tappa+1)+'-'+(frase+1)+'.m4a';
     lettore.onended=function(){if(mio===giro)prossima()};
     lettore.onerror=guasto;
